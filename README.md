@@ -1,3 +1,5 @@
+
+<img width="2347" height="1373" alt="Screenshot 2026-08-04 203113" src="https://github.com/user-attachments/assets/148e8d7d-8af4-4d26-aa89-64547ddba88a" />
 # DJ Set Segmenter (prototype)
 
 Cuts a long DJ mix into approximate, listenable segments. Overlap between tracks
