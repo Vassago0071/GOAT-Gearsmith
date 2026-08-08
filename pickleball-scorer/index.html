@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#1f7a3f" />
+<title>Dink Master &mdash; Pickleball Scorer</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-title">🎾 Dink Master</div>
+  <div class="header-actions">
+    <button id="standings-btn" class="icon-btn" aria-label="Standings">🏆</button>
+    <button id="settings-btn" class="icon-btn" aria-label="Settings">⚙️</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ROSTER VIEW -->
+  <section id="view-roster" class="view active">
+    <h2>Who's Playing?</h2>
+    <p class="hint">Add everyone in your group, then shuffle into random teams.</p>
+
+    <form id="name-form" class="player-input-row">
+      <input id="name-input" type="text" placeholder="Type a name…" autocomplete="off" />
+      <button type="submit" class="btn btn-primary">Add</button>
+    </form>
+
+    <button id="camera-btn" type="button" class="btn btn-secondary btn-full btn-big">📷 Snap a Face Instead</button>
+
+    <ul id="player-list" class="player-list"></ul>
+
+    <div class="player-count"><span id="player-count">0</span> player<span id="player-count-s">s</span> added</div>
+
+    <button id="shuffle-btn" type="button" class="btn btn-accent btn-full btn-big" disabled>🔀 Shuffle Random Teams</button>
+  </section>
+
+  <!-- TEAMS VIEW -->
+  <section id="view-teams" class="view">
+    <h2>Today's Teams</h2>
+    <div id="teams-list" class="teams-list"></div>
+    <div id="sitting-out-wrap" class="sitting-out hidden">
+      <div class="sitting-out-title">🪑 Sitting out this round</div>
+      <div id="sitting-out-list" class="sitting-out-list"></div>
+    </div>
+
+    <div class="teams-actions">
+      <button id="reshuffle-btn" type="button" class="btn btn-secondary btn-big">🔀 Reshuffle</button>
+      <button id="start-scoring-btn" type="button" class="btn btn-accent btn-big">🏓 Start Scoring</button>
+    </div>
+    <button id="back-to-roster-btn" type="button" class="btn btn-link">← Edit Players</button>
+  </section>
+
+  <!-- SCORING VIEW -->
+  <section id="view-scoring" class="view">
+    <h2>Live Scores</h2>
+    <div id="courts-wrap" class="courts-wrap"></div>
+
+    <div id="waiting-wrap" class="sitting-out hidden">
+      <div class="sitting-out-title">⏳ Waiting for a court</div>
+      <div id="waiting-list" class="sitting-out-list"></div>
+    </div>
+
+    <button id="new-round-btn" type="button" class="btn btn-accent btn-full btn-big">🔀 New Round (Reshuffle)</button>
+    <div class="teams-actions">
+      <button id="back-to-teams-btn" type="button" class="btn btn-link">← Back to Teams</button>
+      <button id="goto-standings-btn" type="button" class="btn btn-link">🏆 Standings</button>
+    </div>
+  </section>
+
+  <!-- STANDINGS VIEW -->
+  <section id="view-standings" class="view">
+    <h2>🏆 Tournament Standings</h2>
+    <div id="standings-leader-banner" class="winner-banner hidden"></div>
+    <div id="standings-list" class="standings-list"></div>
+    <p id="standings-empty" class="hint hidden">No finished games yet. Standings fill in as courts finish their games.</p>
+    <button id="standings-back-btn" type="button" class="btn btn-link">← Back</button>
+  </section>
+
+</main>
+
+<!-- CAMERA MODAL -->
+<div id="camera-modal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Take a Photo</h3>
+    <div class="camera-frame">
+      <video id="camera-video" autoplay playsinline muted></video>
+      <canvas id="camera-canvas" class="hidden"></canvas>
+      <img id="camera-preview" class="hidden" alt="Captured player photo" />
+    </div>
+    <p id="camera-error" class="camera-error hidden"></p>
+
+    <div id="camera-live-actions" class="modal-actions">
+      <button id="capture-btn" type="button" class="btn btn-primary btn-big">📸 Capture</button>
+      <button id="close-camera-btn" type="button" class="btn btn-secondary">Cancel</button>
+    </div>
+
+    <div id="camera-preview-actions" class="modal-actions hidden">
+      <input id="photo-name-input" type="text" placeholder="Add a name (optional)" autocomplete="off" />
+      <div class="modal-actions-row">
+        <button id="retake-btn" type="button" class="btn btn-secondary">Retake</button>
+        <button id="save-photo-btn" type="button" class="btn btn-primary btn-big">✔ Save Player</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div id="settings-modal" class="modal hidden">
+  <div class="modal-content">
+    <h3>Settings</h3>
+
+    <label class="settings-label">Points to Win
+      <select id="points-select">
+        <option value="11">11</option>
+        <option value="15">15</option>
+        <option value="21">21</option>
+      </select>
+    </label>
+
+    <label class="settings-label checkbox-label">
+      <input type="checkbox" id="winby2-checkbox" checked />
+      Win by 2
+    </label>
+
+    <label class="settings-label">Number of Courts
+      <select id="courts-select">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+    </label>
+
+    <div class="modal-actions">
+      <button id="reset-tournament-btn" type="button" class="btn btn-secondary">🔄 Reset Wins/Scores (keep players)</button>
+      <button id="clear-all-btn" type="button" class="btn btn-danger">🗑 Clear All Players</button>
+      <button id="close-settings-btn" type="button" class="btn btn-primary btn-big">Done</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
