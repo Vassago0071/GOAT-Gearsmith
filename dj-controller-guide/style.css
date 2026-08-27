@@ -1,0 +1,144 @@
+:root {
+  --bg: #101317;
+  --panel: #1a1f26;
+  --panel-2: #20262f;
+  --line: #333c48;
+  --text: #e8ecf1;
+  --muted: #93a0b2;
+  --accent: #4fd1c5;
+  --accent-2: #f0a94e;
+  --control-fill: #2b323d;
+  --control-stroke: #4a5568;
+  --control-hover: #3a4657;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.topbar {
+  padding: 20px 24px 8px;
+  text-align: center;
+}
+.topbar h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.subtitle { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.layout-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  padding: 16px;
+}
+.layout-picker button {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+.layout-picker button:hover { background: var(--panel-2); }
+.layout-picker button.active {
+  border-color: var(--accent);
+  background: rgba(79, 209, 197, 0.15);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.stage {
+  display: flex;
+  gap: 16px;
+  padding: 0 16px 32px;
+  max-width: 1500px;
+  margin: 0 auto;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.diagram-wrap {
+  flex: 1 1 700px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.diagram-wrap h2 { margin: 0 0 2px; font-size: 1.15rem; }
+.layout-note { margin: 0 0 12px; color: var(--muted); font-size: 0.85rem; }
+
+.svg-scroll {
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #0b0d10;
+}
+#controller-svg {
+  width: 100%;
+  min-width: 900px;
+  height: auto;
+  display: block;
+}
+
+.info-panel {
+  flex: 0 0 320px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  position: sticky;
+  top: 16px;
+  min-height: 200px;
+}
+.info-empty { color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.info-content h3 {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+.info-content p { margin: 0; line-height: 1.55; font-size: 0.95rem; }
+
+/* --- SVG control styling --- */
+.unit-outline {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.unit-outline.dashed { stroke-dasharray: 6 5; }
+.unit-label {
+  fill: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+}
+.deck-caption {
+  fill: var(--muted);
+  font-size: 12px;
+}
+.ctrl {
+  fill: var(--control-fill);
+  stroke: var(--control-stroke);
+  stroke-width: 1.5;
+  cursor: pointer;
+  transition: fill 0.1s, stroke 0.1s;
+}
+.ctrl:hover { fill: var(--control-hover); stroke: var(--accent); }
+.ctrl.selected { fill: rgba(79, 209, 197, 0.25); stroke: var(--accent); stroke-width: 2; }
+.ctrl-jog { fill: #232a33; }
+.ctrl-jog:hover { fill: #2c3542; }
+.ctrl-screen { fill: #12161c; stroke: #394252; cursor: pointer; }
+.ctrl-screen:hover { stroke: var(--accent); }
+.ctrl-fader-slot { fill: #12161c; stroke: var(--control-stroke); cursor: pointer; }
+.ctrl-fader-slot:hover { stroke: var(--accent); }
+.ctrl-label {
+  fill: var(--muted);
+  font-size: 10px;
+  text-anchor: middle;
+  pointer-events: none;
+  user-select: none;
+}
+.ctrl-label.small { font-size: 9px; }

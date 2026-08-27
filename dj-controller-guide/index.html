@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DJ Controller Guide</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>DJ Controller Guide</h1>
+    <p class="subtitle">Pick your setup, then click any control on the diagram to see what it does.</p>
+  </header>
+
+  <nav class="layout-picker" id="layout-picker" aria-label="Controller layout picker"></nav>
+
+  <main class="stage">
+    <div class="diagram-wrap">
+      <h2 id="layout-title"></h2>
+      <p class="layout-note" id="layout-note"></p>
+      <div class="svg-scroll">
+        <svg id="controller-svg" viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+
+    <aside class="info-panel" id="info-panel">
+      <div class="info-empty" id="info-empty">
+        Click a button, knob, fader, jog wheel or pad on the diagram to read what it does here.
+      </div>
+      <div class="info-content" id="info-content" hidden>
+        <h3 id="info-title"></h3>
+        <p id="info-body"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="controllers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
